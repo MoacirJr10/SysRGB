@@ -1,7 +1,7 @@
 name: Testes e privacidade
 on:
   push:
-    branches: [main]
+    branches: [main, 'docs/**']
   pull_request:
 permissions:
   contents: read
