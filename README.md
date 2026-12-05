@@ -6,6 +6,28 @@
 [![Release](https://img.shields.io/github/v/release/MoacirJr10/SysRGB)](https://github.com/MoacirJr10/SysRGB/releases)
 [![Licença GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
+## Veja o SysRGB
+
+### Tela inicial
+
+A interface reúne seleção de componentes, prévia da iluminação, RGB/ARGB, efeitos, brilho, velocidade e cenas. A detecção começa quando você clica em **Detectar dispositivos**.
+
+![Tela inicial do SysRGB 0.3.0, com a lista de componentes vazia antes da detecção](docs/images/tela-inicial.png)
+
+### Dispositivos e zonas detectados
+
+Exemplo de inventário com ventoinhas, memórias RAM, zonas da placa-mãe e periféricos. Os itens e as capacidades variam conforme o hardware e o suporte do OpenRGB. O estado **Sem LEDs** identifica uma zona cuja quantidade precisa ser configurada, caso esse seja o conector utilizado.
+
+![Exemplo de dispositivos e zonas detectados no SysRGB, com suas capacidades e estados](docs/images/dispositivos-detectados.png)
+
+### Escolha de cores
+
+O seletor permite ajustar vermelho, verde e azul e conferir a cor escolhida. Depois, os ajustes podem ser guardados na cena ou aplicados aos componentes selecionados.
+
+![Seletor de cores do SysRGB com controles RGB e uma amostra da cor lavanda](docs/images/seletor-de-cores.png)
+
+As capturas mostram a interface real da versão 0.3.0. A lista de dispositivos é um exemplo de detecção; ela não comprova a resposta física de todos os LEDs. Para experimentar sem hardware, use `sysrgb --demo`.
+
 ## Por que criei
 
 Criei o SysRGB porque queria controlar, no Linux, a iluminação das ventoinhas, das memórias RAM e do water cooler em um só lugar. Esses componentes podem depender de controladoras e protocolos diferentes, e eu precisava entender o que cada dispositivo realmente permitia fazer.
@@ -114,7 +136,7 @@ Melhorias de colaboradores chegam aos usuários depois de revisão e merge em `m
 
 ## Privacidade e diagnóstico
 
-A versão pública foi preparada com uma lista explícita de fontes. Não inclui cenas do computador de desenvolvimento, inventários reais, logs, ambiente virtual, caminhos de usuário, credenciais ou histórico privado.
+A versão pública foi preparada com uma lista explícita de fontes. Não inclui cenas do computador de desenvolvimento, inventários brutos, logs, ambiente virtual, caminhos de usuário, credenciais ou histórico privado.
 
 O programa guarda logs localmente em `${XDG_STATE_HOME:-~/.local/state}/sysrgb`. Eles podem conter nomes e localizações do hardware; não os publique sem revisão. A exportação de diagnóstico remove campos de localização, serial e identificadores diretos conhecidos e substitui IDs por rótulos locais. Texto livre ainda precisa ser conferido antes de compartilhar.
 

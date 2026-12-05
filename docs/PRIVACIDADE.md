@@ -16,3 +16,7 @@ O diagnóstico exportado substitui campos conhecidos de localização, serial, u
 O README, testes e exemplos públicos usam dados fictícios ou modelos/IDs públicos de produtos. A identidade pública da conta/repositório GitHub faz parte da hospedagem; nome civil, e-mail privado e dados do computador não são necessários para publicar o código.
 
 O OpenRGB e suas dependências são projetos externos e não estão incluídos como binários. Consulte suas próprias documentações e políticas.
+
+## Capturas de demonstração
+
+As capturas em `docs/images/` são revisadas visualmente antes da publicação. Nomes técnicos de produtos podem aparecer como exemplo da interface; nomes de usuário, caminhos pessoais, IPs, seriais e credenciais devem ficar fora da imagem. O guard verifica estrutura e metadados PNG, mas não reconhece texto dentro dos pixels: essa revisão continua sendo humana.

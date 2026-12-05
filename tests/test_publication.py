@@ -5,17 +5,36 @@ from pathlib import Path
 import tempfile
 import os
 import subprocess
+import struct
+import zlib
 import unittest
 import urllib.error
 from unittest.mock import patch
 from privacy import shareable_snapshot
 from updates import check_release,version_tuple
 from scripts.install_desktop import install,desktop_quote
-from scripts.check_publication import findings
+from scripts.check_publication import findings, png_findings
 from model import load_profile
 from engine import Engine
 
 class PublicDistribution(unittest.TestCase):
+    def png_fixture(self, metadata=()):
+        def chunk(kind, payload):
+            return struct.pack('>I',len(payload))+kind+payload+struct.pack('>I',zlib.crc32(kind+payload)&0xffffffff)
+        header=chunk(b'IHDR',struct.pack('>IIBBBBB',1,1,8,2,0,0,0))
+        text=b''.join(chunk(b'tEXt',key+b'\0'+value) for key,value in metadata)
+        return b'\x89PNG\r\n\x1a\n'+header+text+chunk(b'IDAT',zlib.compress(b'\0\0\0\0'))+chunk(b'IEND',b'')
+    def test_documentation_capture_accepts_known_benign_metadata(self):
+        png=self.png_fixture([(b'Software',b'gnome-screenshot'),(b'Creation Time','sáb 05 dez 2026 07:24:12'.encode('latin-1'))])
+        self.assertEqual(png_findings('docs/images/example.png',png),[])
+        self.assertTrue(png_findings('other/example.png',png))
+    def test_capture_rejects_unreviewed_metadata_and_trailing_payload(self):
+        self.assertTrue(png_findings('docs/images/example.png',self.png_fixture([(b'Author',b'example')])) )
+        self.assertTrue(png_findings('docs/images/example.png',self.png_fixture()+b'private payload'))
+    def test_capture_rejects_non_png_and_corrupt_crc(self):
+        self.assertTrue(png_findings('docs/images/example.png',b'not a png'))
+        png=bytearray(self.png_fixture());png[-1]^=1
+        self.assertTrue(png_findings('docs/images/example.png',bytes(png)))
     def test_export_reduces_identifiers_without_changing_source(self):
         data={'devices':[{'id':'sdk:123','location':'USB device','serial':'example','name':'test'}],
               'errors':['Read /home/example/file from tester@example.invalid at 192.0.2.1']}
