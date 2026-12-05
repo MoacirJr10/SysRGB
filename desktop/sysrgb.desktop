@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SysRGB
+Comment=Controle de iluminação RGB e ARGB no Linux
+Exec=sysrgb
+Icon=applications-graphics
+Terminal=false
+Categories=Settings;HardwareSettings;
+StartupNotify=false
+StartupWMClass=SysRGB

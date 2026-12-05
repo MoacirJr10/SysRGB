@@ -1,0 +1,32 @@
+name: Problema ou compatibilidade
+description: Relate um comportamento inesperado ou um dispositivo
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: O que aconteceu e o que era esperado?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versões do SysRGB, Linux e OpenRGB
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Fabricante, modelo e capacidade anunciada
+      description: Informe RGB/ARGB, modo e zona. Não inclua serial, IP ou nome do computador.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos e resultado observado
+      description: Diferencie descoberta, comando enviado e resposta física. Não acione componentes desconhecidos.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacidade
+      options:
+        - label: Revisei o texto e os anexos; não há dados pessoais, seriais, credenciais, IPs locais ou logs brutos.
+          required: true

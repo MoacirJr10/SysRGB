@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "devices": {
+    "demo:ram1": {"color": "#BCA7FF", "effect": "Estático", "brightness": 35, "speed": 5, "mode": "ARGB"},
+    "demo:cooler": {"color": "#53C9CA", "effect": "Estático", "brightness": 35, "speed": 5, "mode": "ARGB"}
+  }
+}
